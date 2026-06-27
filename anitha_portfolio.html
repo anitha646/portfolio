@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anitha S.M — AI/ML Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0d0d0d;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b;
+  --surface: #ffffff;
+  --surface-2: #f7f7f5;
+  --surface-3: #f0efeb;
+  --accent: #1a1aff;
+  --accent-soft: #eeeeff;
+  --accent-mid: #4444ff;
+  --border: #e2e2de;
+  --border-strong: #c8c8c2;
+  --tag-bg: #f0efeb;
+  --tag-text: #2a2a2a;
+  --radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--surface);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0f0ee;
+    --ink-2: #b8b8b4;
+    --ink-3: #7a7a74;
+    --surface: #111110;
+    --surface-2: #1a1a18;
+    --surface-3: #242420;
+    --accent: #6666ff;
+    --accent-soft: #1a1a3a;
+    --accent-mid: #8888ff;
+    --border: #2a2a26;
+    --border-strong: #3a3a36;
+    --tag-bg: #242420;
+    --tag-text: #d0d0ca;
+  }
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-3);
+  transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+.hero {
+  padding: 5rem 2rem 4rem;
+  max-width: 860px; margin: 0 auto;
+}
+.hero-eyebrow {
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block; width: 24px; height: 2px;
+  background: var(--accent);
+}
+.hero-name {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -2px;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.hero-role {
+  font-size: 18px; font-weight: 400;
+  color: var(--ink-2);
+  max-width: 560px;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+.hero-stats {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -1px;
+}
+.stat-label { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+.hero-contact { display: flex; gap: 1rem; flex-wrap: wrap; }
+.contact-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-2);
+  transition: border-color 0.15s, color 0.15s;
+}
+.contact-pill:hover { border-color: var(--accent); color: var(--accent); }
+.contact-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+section { max-width: 860px; margin: 0 auto; padding: 3rem 2rem; }
+.section-label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+.about-text {
+  font-size: 17px; line-height: 1.8;
+  color: var(--ink-2); max-width: 680px;
+}
+.about-text strong { color: var(--ink); font-weight: 600; }
+
+.skills-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+.skill-group { background: var(--surface); padding: 1.5rem; }
+.skill-group-title {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 1rem;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 4px 10px;
+  background: var(--tag-bg); color: var(--tag-text);
+  font-size: 12px; font-weight: 500;
+  border-radius: 4px; letter-spacing: 0.01em;
+}
+.tag.accent { background: var(--accent-soft); color: var(--accent); }
+
+.projects { display: flex; flex-direction: column; gap: 0; }
+.project-item {
+  padding: 2rem 0; border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem;
+}
+.project-item:first-child { padding-top: 0; }
+.project-meta {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 0.5rem;
+}
+.project-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 700;
+  letter-spacing: -0.5px; color: var(--ink); margin-bottom: 0.5rem;
+}
+.project-desc {
+  font-size: 14px; line-height: 1.7;
+  color: var(--ink-2); margin-bottom: 0.75rem; max-width: 560px;
+}
+.project-metrics { display: flex; flex-wrap: wrap; gap: 6px; }
+.metric {
+  font-size: 12px; font-weight: 600; padding: 3px 10px;
+  background: var(--surface-3); color: var(--ink-2); border-radius: 100px;
+}
+.project-year {
+  font-size: 13px; color: var(--ink-3);
+  font-weight: 500; white-space: nowrap; padding-top: 0.2rem;
+}
+
+.exp-item { padding: 1.75rem 0; border-bottom: 1px solid var(--border); }
+.exp-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.exp-title { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.exp-company { font-size: 13px; color: var(--accent); font-weight: 500; }
+.exp-period { font-size: 12px; color: var(--ink-3); font-weight: 500; white-space: nowrap; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.exp-bullets li {
+  font-size: 14px; line-height: 1.65; color: var(--ink-2);
+  padding-left: 16px; position: relative;
+}
+.exp-bullets li::before {
+  content: '→'; position: absolute; left: 0;
+  color: var(--accent); font-size: 11px; top: 3px;
+}
+
+.awards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.award-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem;
+}
+.award-icon { font-size: 20px; margin-bottom: 0.5rem; }
+.award-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.award-sub { font-size: 12px; color: var(--ink-3); line-height: 1.4; }
+
+.certs-list { display: flex; flex-direction: column; gap: 0; }
+.cert-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 1rem 0; border-bottom: 1px solid var(--border); gap: 1rem;
+}
+.cert-name { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+.cert-issuer { font-size: 12px; color: var(--ink-3); }
+.cert-year { font-size: 12px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+
+.edu-block {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--border);
+}
+.edu-degree { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.edu-school { font-size: 13px; color: var(--ink-2); }
+.edu-detail { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 4px; }
+.edu-year { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+
+footer {
+  background: var(--surface-2); border-top: 1px solid var(--border);
+  padding: 2.5rem 2rem; text-align: center;
+}
+.footer-inner { max-width: 860px; margin: 0 auto; }
+.footer-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px; font-weight: 800;
+  letter-spacing: -0.5px; color: var(--ink); margin-bottom: 1rem;
+}
+.footer-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.footer-links a { font-size: 13px; font-weight: 500; color: var(--ink-3); transition: color 0.15s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-note { font-size: 12px; color: var(--ink-3); }
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .awards-grid { grid-template-columns: 1fr 1fr; }
+  .project-item { grid-template-columns: 1fr; }
+  nav { padding: 0 1rem; }
+  .nav-links { display: none; }
+  section { padding: 2rem 1rem; }
+  .hero { padding: 3rem 1rem 2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Anitha S.M.</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">AI/ML Engineer & Researcher</div>
+  <h1 class="hero-name">Anitha<br>S.M.</h1>
+  <p class="hero-role">AI/ML specialist building end-to-end ML pipelines, cloud-native infrastructure, and IoT systems — with published research and a track record of award-winning engineering.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">9.31</span><span class="stat-label">CGPA / 10</span></div>
+    <div class="stat"><span class="stat-num">3×</span><span class="stat-label">Conference prizes</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Published papers</span></div>
+    <div class="stat"><span class="stat-num">94%</span><span class="stat-label">Peak model accuracy</span></div>
+    <div class="stat"><span class="stat-num">5</span><span class="stat-label">Certifications</span></div>
+  </div>
+  <div class="hero-contact">
+    <a class="contact-pill" href="mailto:anitharajan6406@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      anitharajan6406@gmail.com
+    </a>
+    <a class="contact-pill" href="tel:+919486043126">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.08 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.18a16 16 0 0 0 5.73 5.73l1.25-1.25a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+      +91-9486043126
+    </a>
+    <a class="contact-pill" href="https://linkedin.com" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="contact-pill" href="https://github.com/anitha646" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+      GitHub
+    </a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-label">About</div>
+  <p class="about-text">
+    I'm a <strong>B.Tech Computer Science (AI/ML)</strong> student at SRM Institute of Science and Technology with a CGPA of 9.31, currently in my third year. My work spans <strong>GCP cloud infrastructure</strong>, GPU container orchestration, IoT systems, and full-stack development. I've presented research at international conferences, won 1st place at PSG and CIT tech conferences, and built production systems handling millions of data points. I'm fluent in English and Tamil, and I hold a merit scholarship at SRM.
+  </p>
+</section>
+
+<section id="skills">
+  <div class="section-label">Technical skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag accent">Python</span>
+        <span class="tag accent">JavaScript</span>
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+        <span class="tag">MicroPython</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Bash</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Cloud & Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag accent">GCP</span>
+        <span class="tag">Vertex AI</span>
+        <span class="tag">BigQuery</span>
+        <span class="tag">Pub/Sub</span>
+        <span class="tag">Cloud Functions</span>
+        <span class="tag">GCS / GCE</span>
+        <span class="tag">AWS EC2 / S3</span>
+        <span class="tag">CloudFormation</span>
+        <span class="tag">IAM</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">SLURM</span>
+        <span class="tag">Kubeflow</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">ML / AI</div>
+      <div class="skill-tags">
+        <span class="tag accent">TensorFlow</span>
+        <span class="tag accent">PyTorch</span>
+        <span class="tag">XGBoost</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Pandas / NumPy</span>
+        <span class="tag">AutoML</span>
+        <span class="tag">Gemini AI</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">ChromaDB</span>
+        <span class="tag">Groq API</span>
+        <span class="tag">TensorRT</span>
+        <span class="tag">Triton Inference</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">Agentic AI</span>
+        <span class="tag">LLMs</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend & IoT & DevOps</div>
+      <div class="skill-tags">
+        <span class="tag accent">React</span>
+        <span class="tag">Redux</span>
+        <span class="tag">HTML5 / CSS3</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Hugging Face</span>
+        <span class="tag">Arduino IDE</span>
+        <span class="tag">ThingSpeak</span>
+        <span class="tag">ROS 2</span>
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">Postman</span>
+        <span class="tag">Jira</span>
+        <span class="tag">Agile</span>
+        <span class="tag">NVIDIA NGC</span>
+        <span class="tag">CUDA-X</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Selected projects</div>
+  <div class="projects">
+    <div class="project-item">
+      <div>
+        <div class="project-meta">GCP · ML Pipeline</div>
+        <div class="project-title">Customer Churn Prediction</div>
+        <p class="project-desc">End-to-end batch prediction pipeline on GCP forecasting telecom customer churn across 100,000+ records using Vertex AI AutoML (XGBoost). Event-driven ingestion via GCS + Pub/Sub triggering automated BigQuery loads, with Cloud Monitoring alert pipeline delivering 1,000+ daily CRM notifications for high-risk customers.</p>
+        <div class="project-metrics">
+          <span class="metric">82.5% accuracy</span>
+          <span class="metric">83.2% AUC-ROC</span>
+          <span class="metric">1,000+ uploads/min</span>
+          <span class="metric">10–15% churn reduction target</span>
+        </div>
+      </div>
+      <div class="project-year">2025–26</div>
+    </div>
+    <div class="project-item">
+      <div>
+        <div class="project-meta">Docker · Kubernetes · NVIDIA</div>
+        <div class="project-title">GPU Infrastructure & Container Orchestration</div>
+        <p class="project-desc">Containerized distributed microservices with custom Dockerfiles; deployed Kubernetes clusters via Minikube with Horizontal Pod Autoscaling (2→6 replicas). Implemented SLURM job scheduling, Kubeflow pipelines, TensorRT and Triton Inference Server. Applied Mixed Precision and Quantization Aware Training achieving 94% confidence on ALPR/OCR pipeline.</p>
+        <div class="project-metrics">
+          <span class="metric">94% confidence</span>
+          <span class="metric">HPA 2→6 replicas</span>
+          <span class="metric">Triton + TensorRT</span>
+        </div>
+      </div>
+      <div class="project-year">2025–26</div>
+    </div>
+    <div class="project-item">
+      <div>
+        <div class="project-meta">IoT · Published Research</div>
+        <div class="project-title">Industrial Wastewater Monitoring System</div>
+        <p class="project-desc">Published at SPARK 2025 (500+ attendees). Multi-sensor metal detection system across 8 metal types, processing 18,000+ sensor readings/hour with 99.2% data integrity. GZIP compression reduced cloud storage costs by 7% ($150/month savings), managing 2.5GB daily data across 3 facilities.</p>
+        <div class="project-metrics">
+          <span class="metric">94.7% accuracy</span>
+          <span class="metric">18K+ readings/hr</span>
+          <span class="metric">$150/mo savings</span>
+        </div>
+      </div>
+      <div class="project-year">2024–25</div>
+    </div>
+    <div class="project-item">
+      <div>
+        <div class="project-meta">IoT · React · 1st Prize</div>
+        <div class="project-title">Solar Energy Monitoring System</div>
+        <p class="project-desc">1st Prize at PSG Technology Conference and 3rd Prize at SRM KTR. Integrated solar panel monitoring with 3 sensor types maintaining 99.8% uptime, automating 100% of manual data collection. Interactive React dashboard analyzing 4,380 hours of solar data with 94.2% prediction accuracy for energy generation forecasting.</p>
+        <div class="project-metrics">
+          <span class="metric">94.2% prediction accuracy</span>
+          <span class="metric">99.8% uptime</span>
+          <span class="metric">Live website</span>
+        </div>
+      </div>
+      <div class="project-year">2024–25</div>
+    </div>
+    <div class="project-item">
+      <div>
+        <div class="project-meta">Anomaly Detection · MicroPython</div>
+        <div class="project-title">Power Theft Detection System</div>
+        <p class="project-desc">Anomaly detection across 45 monitored circuits; analyzed 8.7M historical data points. Real-time dashboard processing 500K sensor events/day at under 100ms latency, reducing manual inspections by 67% and theft incidents by 34%.</p>
+        <div class="project-metrics">
+          <span class="metric">91.3% true positive rate</span>
+          <span class="metric">2.1% false positives</span>
+          <span class="metric">67% fewer inspections</span>
+        </div>
+      </div>
+      <div class="project-year">2024–25</div>
+    </div>
+    <div class="project-item">
+      <div>
+        <div class="project-meta">Python · JavaScript · C++</div>
+        <div class="project-title">Phantom Credential Checker</div>
+        <p class="project-desc">Automated credential detection engine identifying 18 credential types across 1,200+ repositories — uncovering 847 exposed credentials with 97.3% precision and 94.8% recall. Scans 5,000+ repositories/month. Optimized scanning 8× faster, reducing false positives by 42%.</p>
+        <div class="project-metrics">
+          <span class="metric">97.3% precision</span>
+          <span class="metric">8× faster scanning</span>
+          <span class="metric">5,000+ monthly scans</span>
+        </div>
+      </div>
+      <div class="project-year">2024–25</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div>
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Frontend Intern</div>
+          <div class="exp-company">Sanguine Blue Business Solution</div>
+        </div>
+        <div class="exp-period">Jun – Jul 2025</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Architected and deployed 5 high-performance React components serving 2,500+ daily active users with a 94% Lighthouse performance score.</li>
+        <li>Optimized bundle size by 35% (850KB → 552KB) and reduced page load time by 43% (4.2s → 2.4s) through code splitting and lazy loading.</li>
+        <li>Eliminated 28 critical production bugs (89% quality score improvement), decreasing incidents by 56%; implemented dark mode driving 18% engagement increase.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="awards">
+  <div class="section-label">Awards & achievements</div>
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="award-icon">🥇</div>
+      <div class="award-title">1st Prize — PSG Technology Conference</div>
+      <div class="award-sub">Solar Energy Monitoring System</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🥇</div>
+      <div class="award-title">1st Prize — CIT Conference</div>
+      <div class="award-sub">Research presentation</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🥉</div>
+      <div class="award-title">3rd Prize — SRM Kattankulathur</div>
+      <div class="award-sub">Solar Energy project</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">📄</div>
+      <div class="award-title">Published at SPARK 2025</div>
+      <div class="award-sub">IoT wastewater monitoring — 500+ attendees</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🔬</div>
+      <div class="award-title">3 International Papers</div>
+      <div class="award-sub">IoT, renewable energy, anomaly detection</div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">💡</div>
+      <div class="award-title">NOOB Hackfest 2025</div>
+      <div class="award-sub">AI maternal health smartwatch — 98.5% anomaly detection, vs 25+ teams</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Certifications</div>
+  <div class="certs-list">
+    <div class="cert-item">
+      <div><div class="cert-name">Frontend Development</div><div class="cert-issuer">Witspire · React, HTML5, CSS3, JavaScript ES6+ · 40 hrs</div></div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div><div class="cert-name">Remote Sensing Fundamentals</div><div class="cert-issuer">Indian Institute of Remote Sensing · Satellite imagery analysis · 30 hrs</div></div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div><div class="cert-name">API Testing: Manual & Automation</div><div class="cert-issuer">Vinominds Software · Postman, Rest Assured · 36 hrs</div></div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-item">
+      <div><div class="cert-name">Microcertification in 5G Networking</div><div class="cert-issuer">Formoma University, Taiwan · Next-gen telecommunications</div></div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-item">
+      <div><div class="cert-name">ROS 2 — Robot Operating System</div><div class="cert-issuer">Udemy · Robotics middleware & embedded systems · 8 hrs</div></div>
+      <div class="cert-year">2026</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Education</div>
+  <div class="edu-block">
+    <div>
+      <div class="edu-degree">B.Tech Computer Science Engineering (AI/ML Specialization)</div>
+      <div class="edu-school">SRM Institute of Science and Technology</div>
+      <div class="edu-detail">CGPA 9.31/10 · Merit Scholarship Recipient</div>
+    </div>
+    <div class="edu-year">2023 – Present</div>
+  </div>
+  <div class="edu-block">
+    <div>
+      <div class="edu-degree">Class 12 (C.B.S.E)</div>
+      <div class="edu-school">SSM Academy</div>
+      <div class="edu-detail">79%</div>
+    </div>
+    <div class="edu-year">2023</div>
+  </div>
+  <div class="edu-block">
+    <div>
+      <div class="edu-degree">Class 10 (C.B.S.E)</div>
+      <div class="edu-school">SSM Academy</div>
+      <div class="edu-detail">88%</div>
+    </div>
+    <div class="edu-year">2021</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-name">Anitha S.M.</div>
+    <div class="footer-links">
+      <a href="mailto:anitharajan6406@gmail.com">anitharajan6406@gmail.com</a>
+      <a href="tel:+919486043126">+91-9486043126</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+      <a href="https://github.com/anitha646" target="_blank">GitHub</a>
+    </div>
+    <div class="footer-note">AI/ML · Cloud Infrastructure · IoT · Full-Stack · India</div>
+  </div>
+</footer>
+
+</body>
+</html>
